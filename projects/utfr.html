@@ -37,12 +37,58 @@
       <h2>Key Specifications</h2>
       <table class="specs">
         <tr><th>CAD &amp; FEA Environment</th><td>3DX CATIA (Generative Shape Design, Structural Model Creation, Structural Scenario Creation)</td></tr>
-        <tr><th>Parts Modeled</th><td>1020 Steel Bellcrank Mount Tabs &amp; Steering Rack Mount Tabs</td></tr>
         <tr><th>Mesh Refinement</th><td>1 mm tab mesh (0.5 mm around bolt holes), ≥4 elements through thickness</td></tr>
+        <tr><th>Parts Modeled</th><td>Bellcrank Mount Tabs, Steering Rack Mount Tabs, Rear Wing Swan Neck &amp; LV Battery tabs' fixtures</td></tr>
+        <tr><th>Materials</th><td>1020 Stainless Steel for mount tabs, PLA for 3D-printed fixtures</td></tr>
         <tr><th>Electrical Tools</th><td>RapidHarness</td></tr>
       </table>
 
-      <h2>Chassis Subteam: CHassis Mount Tab Optimization</h2>
+      <h2>Chassis Subteam: Chassis Mount Tab Jigs/Fixtures</h2>
+      <p>
+        Designing various jigs/fixtures for multiple chassis mount tabs for different subsystems, including tabs for the rear wing (RW) swan necks and the LV battery enclosure. These tabs take low static loads, so minimal load considerations are required. Main engineering goal are to design for manufacturability for 3D printing using a Bambu Labs P1S printer.
+      </p>
+      <ul>
+        <li><strong>Real-world Considerations:</strong> Reserved space for hand access to bolts, wary of elephant's foot and shear stress between 3D printed layers, fillet for chassis tube weld bead.</li>
+        <li><strong>Design for 3D Printing:</strong> All parts constrained by 3D printer dimensions (256mm x 256mm x 256mm), designed to minimize supports by eliminating overhangs greater than 45 degrees.</li>
+        <li><strong>Monobloc:</strong> Monobloc designing preferred to minimize the number of parts, thereby minimizing potential positioning error from multiple parts in proximity.</li>
+        <li><strong>Relative Positioning:</strong> Jigs/fixtures defined relative to other jigs/fixtures instead of the absolute coordinates to maintain consistency.</li>
+      </ul>
+      <p>
+        View or download detailed design process documents for fixtures below:
+      </p>
+      <p>
+        <a class="btn primary" href="../media/utfr/rw-swan-jig.pdf" target="_blank" rel="noopener">📄 View RW Swan Neck Fixtures Design Process (PDF)</a>
+        <a class="btn primary" href="../media/utfr/lv-batt-jig.pdf" target="_blank" rel="noopener">📄 View LV Battery Fixtures Design Process (PDF)</a>
+      </p>
+
+      <div class="gallery">
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/swan-lower.png" alt="Image of RW Swan Neck lower clevises jig"></div>
+          <figcaption>Fig. 1a: Fixture for lower clevises of RW swan necks</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/swan-upper.png" alt="Image of RW Swan Neck upper clevises jig"></div>
+          <figcaption>Fig. 1b: Fixture for upper clevises of RW swan necks</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/swan-rw.png" alt="Image of mock RW jig for swan necks"></div>
+          <figcaption>Fig. 1c: Mock RW jig to support positioning of swan necks (and future RW ribs)</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/lv-plate.png" alt="Image of LV plate locator jig"></div>
+          <figcaption>Fig. 1d: Fixture to locate the LV plate in z, constrained by the main chassis jig plate</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/lv-upper.png" alt="Image of the upper LV battery tabs' jig"></div>
+          <figcaption>Fig. 1e: Upper fixture to constrain LV battery enclosure tabs</figcaption>
+        </figure>
+                <figure>
+          <div class="thumb"><img src="../media/utfr/images/lv-lower.png" alt="Image of the lower LV battery tabs' jig"></div>
+          <figcaption>Fig. 1f: Lower fixture to constrain LV battery enclosure tabs</figcaption>
+        </figure>
+      </div>
+
+      <h2>Chassis Subteam: Chassis Mount Tab FEA &amp; Optimization</h2>
       <p>
         Suspension pushrod/pullrod loads transfer directly into the chassis through welded 1020 steel bellcrank tabs. Using 3DX CATIA, I built a coupled finite element model incorporating the mounting tabs and remote pushrod load couplings across peak impulse, roll, and heave load cases. I repeated this process for the steering rack tabs supporting the steering rack clevis.
       </p>
@@ -52,23 +98,32 @@
         <li><strong>Physical Validation:</strong> Machined torsional test rig fixtures to empirically measure previous-year chassis torsional stiffness and validate load case calculations.</li>
       </ul>
 
+      <div class="gallery">
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/bellcrank-sketch.jpg" alt="Image of the bellcrank mounting tab sktech"></div>
+          <figcaption>Fig. 2a: Dimensioned sketch of pocketed bellcrank mount tab, optimized to reduce mass while maintaining target FoS of 2</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb"><img src="../media/utfr/images/steering-fea.jpg" alt="Image of steering rack tab FEA in 3DX CATIA"></div>
+          <figcaption>Fig. 2b: Von Mises stress result from FEA simulation of steering rack tab under load</figcaption>
+        </figure>
+      </div>
+
       <h2>Electrical Subteam: Front Main Harness</h2>
       <p>
         Prior to joining the Chassis subteam, I authored complete electrical schematics and physical routing drawings for the vehicle's front main harness in RapidHarness, followed by hands-on wire preparation, terminal crimping, and connector assembly compliant with FSAE rules.
       </p>
+      <p>
+        View or download full harness design document below:
+      </p>
+      <p>
+        <a class="btn primary" href="../media/utfr/harness.pdf" target="_blank" rel="noopener">📄 View full Front Main Harness Schematic (PDF)</a>
+      </p>
 
       <div class="gallery">
         <figure>
-          <div class="thumb"><img src="../media/utfr/images/bellcrank-sketch.jpg" alt="Image of the bellcrank mounting tab sktech"></div>
-          <figcaption>Fig. 1: Dimensioned sketch of pocketed bellcrank mount tab, optimized to reduce mass while maintaining target FoS of 2</figcaption>
-        </figure>
-        <figure>
-          <div class="thumb"><img src="../media/utfr/images/steering-fea.jpg" alt="Image of steering rack tab FEA in 3DX CATIA"></div>
-          <figcaption>Fig. 2: Von Mises stress result from FEA simulation of steering rack tab under load</figcaption>
-        </figure>
-        <figure>
           <div class="thumb"><img src="../media/utfr/images/harness.jpg" alt="Image of the front main harness schematic"></div>
-          <figcaption>Fig. 3: Front main harness schematic in RapidHarness</figcaption>
+          <figcaption>Fig. 3a: Front main harness schematic in RapidHarness</figcaption>
         </figure>
       </div>
     </div>
